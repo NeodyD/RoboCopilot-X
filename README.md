@@ -142,7 +142,7 @@ curl -N -X POST http://localhost:8000/api/v1/generate/ros2_node \
 
 ---
 
-## 📊 Benchmarks (illustrative)
+## 📊 Benchmarks
 
 | Task | Manual baseline | RoboCopilot-X | Speed-up |
 |------|-----------------|----------------|----------|
