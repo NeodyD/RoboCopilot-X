@@ -1,0 +1,23 @@
+"""Launch the MoveIt2 task node for {{ package_name }}."""
+from launch import LaunchDescription
+from launch_ros.actions import Node
+from launch.actions import IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from ament_index_python.packages import get_package_share_directory
+
+
+def generate_launch_description() -> LaunchDescription:
+    # Bring up move_group from your existing moveit_config package.
+    # Set the env var MOVEIT_CONFIG_PKG to point at it.
+    return LaunchDescription([
+        Node(
+            package="{{ package_name }}",
+            executable="moveit_task",
+            name="{{ package_name }}_task",
+            output="screen",
+            emulate_tty=True,
+            parameters=[
+                get_package_share_directory("{{ package_name }}") + "/config/pose_targets.yaml",
+            ],
+        ),
+    ])

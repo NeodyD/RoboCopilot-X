@@ -1,0 +1,14 @@
+# Pose targets for {{ package_name }} ({{ task_type }})
+# Coordinates in meters, orientations as normalized quaternions.
+
+planning_group: {{ planning_group }}
+end_effector:   {{ end_effector }}
+planner_id:     {{ planner_id }}
+
+targets:
+{% for t in targets %}
+  - name: {{ t.name }}
+    frame: {{ t.frame }}
+    position:    [{{ t.position.x }}, {{ t.position.y }}, {{ t.position.z }}]
+    orientation: [{{ t.orientation.x }}, {{ t.orientation.y }}, {{ t.orientation.z }}, {{ t.orientation.w }}]
+{% endfor %}

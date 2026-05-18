@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Discord
+    url: https://discord.gg/robocopilot
+    about: Ask questions, share use-cases, get help from maintainers and community.
+  - name: 📚 Documentation
+    url: https://github.com/robocopilot/robocopilot-x/tree/main/docs
+    about: Architecture, getting started, generator reference.

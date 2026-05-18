@@ -1,0 +1,42 @@
+<!-- Nav2 patrol BT — 4 rooms, infinite loop, recovery enabled. -->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Repeat num_cycles="-1">
+      <Sequence name="patrol_loop">
+
+        <Sequence name="visit_entrance">
+          <NavigateToPose goal="{position: {x: 0.0, y: 0.0, z: 0.0}, orientation: {z: 0.0, w: 1.0}}"/>
+          <RecoveryNode number_of_retries="3" name="recovery_entrance">
+            <Wait wait_duration="1.0"/>
+            <Spin spin_dist="1.57"/>
+          </RecoveryNode>
+        </Sequence>
+
+        <Sequence name="visit_kitchen">
+          <NavigateToPose goal="{position: {x: 3.0, y: 1.5, z: 0.0}, orientation: {z: 0.785, w: 1.0}}"/>
+          <RecoveryNode number_of_retries="3" name="recovery_kitchen">
+            <Wait wait_duration="1.0"/>
+            <Spin spin_dist="1.57"/>
+          </RecoveryNode>
+        </Sequence>
+
+        <Sequence name="visit_conference">
+          <NavigateToPose goal="{position: {x: 5.0, y: 4.0, z: 0.0}, orientation: {z: 1.57, w: 1.0}}"/>
+          <RecoveryNode number_of_retries="3" name="recovery_conference">
+            <Wait wait_duration="1.0"/>
+            <Spin spin_dist="1.57"/>
+          </RecoveryNode>
+        </Sequence>
+
+        <Sequence name="visit_lab">
+          <NavigateToPose goal="{position: {x: 2.0, y: -2.0, z: 0.0}, orientation: {z: -0.785, w: 1.0}}"/>
+          <RecoveryNode number_of_retries="3" name="recovery_lab">
+            <Wait wait_duration="1.0"/>
+            <Spin spin_dist="1.57"/>
+          </RecoveryNode>
+        </Sequence>
+
+      </Sequence>
+    </Repeat>
+  </BehaviorTree>
+</root>

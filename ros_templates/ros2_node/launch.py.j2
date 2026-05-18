@@ -1,0 +1,25 @@
+"""ROS2 launch file for {{ package_name }}::{{ node_name }}.
+
+Run with:
+    ros2 launch {{ package_name }} {{ node_name }}.launch.py
+"""
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+
+
+def generate_launch_description() -> LaunchDescription:
+    namespace = LaunchConfiguration("namespace")
+    return LaunchDescription([
+        DeclareLaunchArgument("namespace", default_value=""),
+        Node(
+            package="{{ package_name }}",
+            executable="{{ node_name }}",
+            name="{{ node_name }}",
+            namespace=namespace,
+            output="screen",
+            emulate_tty=True,
+            parameters=[],
+        ),
+    ])

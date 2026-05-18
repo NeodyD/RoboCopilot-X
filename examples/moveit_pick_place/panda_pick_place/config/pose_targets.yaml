@@ -1,0 +1,22 @@
+# Pose targets for panda_pick_place (pick_and_place)
+planning_group: panda_arm
+end_effector:   panda_hand
+planner_id:     RRTConnectkConfigDefault
+
+targets:
+  - name: pre_grasp
+    frame: panda_link0
+    position:    [0.40, 0.00, 0.25]
+    orientation: [1.0, 0.0, 0.0, 0.0]
+  - name: grasp
+    frame: panda_link0
+    position:    [0.40, 0.00, 0.20]
+    orientation: [1.0, 0.0, 0.0, 0.0]
+  - name: pre_place
+    frame: panda_link0
+    position:    [0.40, -0.20, 0.25]
+    orientation: [1.0, 0.0, 0.0, 0.0]
+  - name: place
+    frame: panda_link0
+    position:    [0.40, -0.20, 0.20]
+    orientation: [1.0, 0.0, 0.0, 0.0]

@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background-color: hsl(220 14% 7%);
+  color: hsl(210 20% 96%);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle radial halo behind the hero */
+.halo {
+  background:
+    radial-gradient(40% 60% at 50% 0%, rgba(16, 185, 129, 0.18), transparent 70%),
+    radial-gradient(60% 40% at 100% 100%, rgba(99, 102, 241, 0.10), transparent 70%);
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(220 8% 22%); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(220 8% 30%); }

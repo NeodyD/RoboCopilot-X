@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Launch the {{ scene_name }} scene using Isaac Sim's bundled Python.
+# Set ISAAC_SIM_PATH to your install (e.g. ~/.local/share/ov/pkg/isaac-sim-4.0.0).
+set -euo pipefail
+
+: "${ISAAC_SIM_PATH:?Please export ISAAC_SIM_PATH to your Isaac Sim install root.}"
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+
+exec "${ISAAC_SIM_PATH}/python.sh" "${HERE}/scene.py" "$@"
