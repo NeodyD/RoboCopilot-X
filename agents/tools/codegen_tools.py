@@ -10,6 +10,7 @@ from robocopilot.generators import (
     Nav2BTGenerator,
     ROS2NodeGenerator,
     URDFGenerator,
+    XacroGenerator,
 )
 
 from .base import AgentTool, ToolResult
@@ -62,6 +63,10 @@ async def _isaac(prompt: str, options: dict[str, Any] | None = None) -> ToolResu
     return await _run_gen(IsaacSceneGenerator, prompt, options)
 
 
+async def _xacro(prompt: str, options: dict[str, Any] | None = None) -> ToolResult:
+    return await _run_gen(XacroGenerator, prompt, options)
+
+
 generate_ros2_node = AgentTool(
     name="generate_ros2_node",
     description="Generate a complete ROS2 ament_python package (publisher / subscriber / both).",
@@ -91,4 +96,14 @@ generate_isaac_scene = AgentTool(
     description="Generate an Isaac Sim Python scene scaffold with robots / sensors / props.",
     schema=_common_schema(),
     fn=_isaac,
+)
+generate_xacro = AgentTool(
+    name="generate_xacro",
+    description=(
+        "Generate a first-class Xacro file with macros, properties, transmissions, "
+        "and Gazebo plugins. Use this over generate_urdf when you need xacro:macro, "
+        "xacro:property, or transmission blocks."
+    ),
+    schema=_common_schema(),
+    fn=_xacro,
 )

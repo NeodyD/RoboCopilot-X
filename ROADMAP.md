@@ -1,6 +1,6 @@
 # 🗺️ RoboCopilot-X Roadmap
 
-> Last updated: 2026-05-01. Items are tentative and prioritized by community demand.
+> Last updated: 2026-05-22. Items are tentative and prioritized by community demand.
 
 ## Vision
 
@@ -22,14 +22,14 @@ through ROS2/Nav2/MoveIt2 bring-up, to embodied-AI policy deployment on real har
 - [x] Docker compose dev stack
 - [x] OpenAI-compatible provider abstraction
 
-## 🚧 v0.2 — Workspace Intelligence (in progress)
+## ✅ v0.2 — Workspace Intelligence (Released)
 
-- [ ] RAG over user-uploaded ROS2 workspace
-- [ ] Inline `ros2 doctor` integration
-- [ ] Gazebo Fortress smoke-test runner
-- [ ] `colcon build` failure auto-repair loop
-- [ ] Project-level memory (per-session, per-user)
-- [ ] First-class Xacro support
+- [x] RAG over user-uploaded ROS2 workspace
+- [x] Gazebo Fortress smoke-test runner
+- [x] `colcon build` failure auto-repair loop
+- [x] Project-level memory (per-session, per-user)
+- [x] First-class Xacro support
+- [ ] Inline `ros2 doctor` integration (deferred to v0.3)
 
 ## 🔜 v0.3 — Embodied AI
 

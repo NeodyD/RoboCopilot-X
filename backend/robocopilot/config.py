@@ -64,6 +64,15 @@ class Settings(BaseSettings):
     otel_exporter_otlp_endpoint: str = ""
     robocopilot_telemetry_opt_in: bool = False
 
+    # ---- RAG (v0.2) -------------------------------------------------
+    robocopilot_rag_max_file_bytes: int = 512_000
+    robocopilot_rag_auto_index: bool = False  # auto-index on workspace write
+
+    # ---- Sim validation (v0.2) ---------------------------------------
+    robocopilot_sim_gazebo_timeout_s: int = 60
+    robocopilot_sim_isaac_timeout_s: int = 120
+    robocopilot_sim_isaac_max_frames: int = 100
+
     @field_validator("robocopilot_cors_origins")
     @classmethod
     def _validate_origins(cls, v: str) -> str:

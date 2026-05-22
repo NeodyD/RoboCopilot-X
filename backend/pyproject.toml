@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "robocopilot"
-version = "0.1.0"
+version = "0.2.0"
 description = "RoboCopilot-X backend — LLM-powered robotics development copilot for ROS2 and embodied AI."
 readme = "../README.md"
 requires-python = ">=3.10"

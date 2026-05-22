@@ -15,6 +15,7 @@ from .moveit2 import MoveIt2Generator
 from .nav2 import Nav2BTGenerator
 from .ros2_node import ROS2NodeGenerator
 from .urdf import URDFGenerator
+from .xacro import XacroGenerator
 
 __all__ = [
     "GeneratorResult",
@@ -24,4 +25,5 @@ __all__ = [
     "Nav2BTGenerator",
     "URDFGenerator",
     "IsaacSceneGenerator",
+    "XacroGenerator",
 ]

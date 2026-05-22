@@ -13,6 +13,7 @@ from ..generators import (
     ROS2NodeGenerator,
     RoboticsGenerator,
     URDFGenerator,
+    XacroGenerator,
 )
 from ..logging import get_logger
 from ..schemas import FileArtifact, GenerateRequest, GenerateResponse
@@ -27,6 +28,7 @@ _REGISTRY: dict[str, type[RoboticsGenerator]] = {
     "nav2_bt": Nav2BTGenerator,
     "urdf": URDFGenerator,
     "isaac_scene": IsaacSceneGenerator,
+    "xacro": XacroGenerator,
 }
 
 
@@ -75,6 +77,11 @@ async def gen_urdf(req: GenerateRequest) -> GenerateResponse:
 @router.post("/isaac_scene", response_model=GenerateResponse)
 async def gen_isaac_scene(req: GenerateRequest) -> GenerateResponse:
     return await _run("isaac_scene", req)
+
+
+@router.post("/xacro", response_model=GenerateResponse)
+async def gen_xacro(req: GenerateRequest) -> GenerateResponse:
+    return await _run("xacro", req)
 
 
 @router.get("/_registry")

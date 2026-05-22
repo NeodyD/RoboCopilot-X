@@ -1,7 +1,11 @@
-"""Workspace management: list, write, and zip generated artifacts.
+"""Workspace management: list, write, zip generated artifacts, and RAG search.
 
 The workspace is a single mounted directory (``ROBOCOPILOT_WORKSPACE_DIR``).
 We deliberately keep this simple — no multi-user isolation in v0.1.
+
+v0.2 additions:
+    - ``POST /index``  — build the RAG index over the workspace
+    - ``POST /search`` — search the indexed workspace for context
 """
 
 from __future__ import annotations
@@ -16,9 +20,21 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ..config import get_settings
 from ..logging import get_logger
+from ..rag.retriever import WorkspaceRetriever
 
 router = APIRouter()
 log = get_logger("api.workspace")
+
+# Module-level retriever (lazy-initialized)
+_retriever: WorkspaceRetriever | None = None
+
+
+def _get_retriever() -> WorkspaceRetriever:
+    global _retriever
+    if _retriever is None:
+        settings = get_settings()
+        _retriever = WorkspaceRetriever(settings.robocopilot_workspace_dir)
+    return _retriever
 
 
 class WorkspaceFile(BaseModel):
@@ -94,3 +110,89 @@ async def zip_workspace(subdir: str | None = None) -> StreamingResponse:
         media_type="application/zip",
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
+
+
+# ---------------------------------------------------------------------------
+# RAG endpoints (v0.2)
+# ---------------------------------------------------------------------------
+
+
+class SearchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    query: str = Field(..., min_length=1)
+    top_k: int = Field(default=10, ge=1, le=50)
+    search_types: list[str] | None = None
+
+
+class IndexResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    indexed_at: str
+    packages: int
+    files: int
+
+
+class SearchResultItem(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    path: str
+    language: str
+    score: float
+    match_type: str
+    matched_text: str
+    snippet: str = ""
+    topics: list[dict[str, str]] = []
+    symbols: list[str] = []
+
+
+class SearchResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    query: str
+    results: list[SearchResultItem]
+    total_indexed_files: int
+
+
+@router.post("/index", response_model=IndexResponse)
+async def build_index() -> IndexResponse:
+    """Build or rebuild the RAG index over the workspace."""
+    retriever = _get_retriever()
+    idx = retriever.reindex()
+    return IndexResponse(
+        indexed_at=idx.indexed_at,
+        packages=len(idx.packages),
+        files=len(idx.files),
+    )
+
+
+@router.post("/search", response_model=SearchResponse)
+async def search_workspace(req: SearchRequest) -> SearchResponse:
+    """Search the indexed workspace for files matching the query."""
+    retriever = _get_retriever()
+    idx = retriever.ensure_index()
+    results = retriever.search(
+        req.query,
+        top_k=req.top_k,
+        search_types=req.search_types,
+    )
+    return SearchResponse(
+        query=req.query,
+        results=[
+            SearchResultItem(
+                path=r.path,
+                language=r.language,
+                score=r.score,
+                match_type=r.match_type,
+                matched_text=r.matched_text,
+                snippet=r.snippet,
+                topics=r.topics,
+                symbols=r.symbols,
+            )
+            for r in results
+        ],
+        total_indexed_files=len(idx.files),
+    )
+
+
+@router.get("/package/{package_name}")
+async def get_package_context(package_name: str) -> dict:
+    """Get full context (files, topics, deps) for a ROS2 package."""
+    retriever = _get_retriever()
+    return retriever.get_package_context(package_name)

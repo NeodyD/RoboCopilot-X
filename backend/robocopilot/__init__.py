@@ -9,5 +9,5 @@ Public surfaces:
     - :mod:`robocopilot.llm`         — provider-agnostic LLM client
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = ["__version__"]
