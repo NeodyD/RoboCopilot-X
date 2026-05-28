@@ -10,7 +10,7 @@ Produces a MoveIt2 task skeleton including:
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, ClassVar
 
 from .base import TEMPLATE_ROOT, GeneratorResult, RoboticsGenerator
 
@@ -20,7 +20,7 @@ class MoveIt2Generator(RoboticsGenerator):
     template_dir = TEMPLATE_ROOT / "moveit2_task"
     prompt_file = "moveit2_task.system.md"
 
-    DEFAULTS = {
+    DEFAULTS: ClassVar[dict[str, Any]] = {
         "planning_group": "manipulator",
         "end_effector": "gripper",
         "planner_id": "RRTConnectkConfigDefault",

@@ -1,7 +1,6 @@
 """Test the workspace RAG indexer and retriever."""
 
 import json
-import tempfile
 from pathlib import Path
 
 import pytest
@@ -20,11 +19,11 @@ def sample_workspace(tmp_path: Path) -> Path:
     (pkg_dir / "package.xml").write_text(
         '<?xml version="1.0"?>\n'
         '<package format="3">\n'
-        '  <name>demo_pkg</name>\n'
-        '  <version>0.0.1</version>\n'
-        '  <depend>rclpy</depend>\n'
-        '  <exec_depend>sensor_msgs</exec_depend>\n'
-        '</package>\n'
+        "  <name>demo_pkg</name>\n"
+        "  <version>0.0.1</version>\n"
+        "  <depend>rclpy</depend>\n"
+        "  <exec_depend>sensor_msgs</exec_depend>\n"
+        "</package>\n"
     )
 
     # setup.py

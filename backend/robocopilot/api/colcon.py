@@ -2,9 +2,14 @@
 
 from __future__ import annotations
 
+import asyncio
+import re
+import time
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
+from ..config import get_settings
 from ..logging import get_logger
 
 router = APIRouter()
@@ -30,12 +35,6 @@ class ColconBuildResponse(BaseModel):
 @router.post("/build", response_model=ColconBuildResponse)
 async def colcon_build(req: ColconBuildRequest) -> ColconBuildResponse:
     """Run colcon build on a generated ROS2 package with auto-repair hints on failure."""
-    import asyncio
-    import time
-    from pathlib import Path
-
-    from ..config import get_settings
-
     settings = get_settings()
     ws_dir = settings.robocopilot_workspace_dir
     if req.workspace_subdir:
@@ -47,18 +46,24 @@ async def colcon_build(req: ColconBuildRequest) -> ColconBuildResponse:
     t0 = time.perf_counter()
     try:
         proc = await asyncio.create_subprocess_exec(
-            "colcon", "build", "--packages-select", req.package_name,
+            "colcon",
+            "build",
+            "--packages-select",
+            req.package_name,
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE,
             cwd=str(ws_dir),
         )
-        stdout, stderr = await asyncio.wait_for(
-            proc.communicate(), timeout=req.timeout_s,
+        _stdout, stderr = await asyncio.wait_for(
+            proc.communicate(),
+            timeout=req.timeout_s,
         )
     except asyncio.TimeoutError:
-        raise HTTPException(status_code=408, detail=f"Build timed out after {req.timeout_s}s")
+        raise HTTPException(
+            status_code=408, detail=f"Build timed out after {req.timeout_s}s"
+        ) from None
     except FileNotFoundError:
-        raise HTTPException(status_code=501, detail="colcon not found on PATH")
+        raise HTTPException(status_code=501, detail="colcon not found on PATH") from None
 
     duration_s = time.perf_counter() - t0
     ok = proc.returncode == 0
@@ -72,7 +77,6 @@ async def colcon_build(req: ColconBuildRequest) -> ColconBuildResponse:
 
     # Parse errors and provide hints
     stderr_str = stderr.decode(errors="replace")
-    import re
     errors = []
     for m in re.finditer(r"(\S+\.py):(\d+):\s*(.+)", stderr_str):
         errors.append({"file": m.group(1), "line": int(m.group(2)), "message": m.group(3)})

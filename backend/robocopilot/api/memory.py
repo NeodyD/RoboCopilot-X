@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field
 
 from ..logging import get_logger
@@ -15,7 +15,7 @@ _store: MemoryStore | None = None
 
 
 def _get_store() -> MemoryStore:
-    global _store
+    global _store  # noqa: PLW0603
     if _store is None:
         _store = MemoryStore()
     return _store
@@ -24,6 +24,7 @@ def _get_store() -> MemoryStore:
 # ---------------------------------------------------------------------------
 # Schemas
 # ---------------------------------------------------------------------------
+
 
 class MemorySetRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -57,6 +58,7 @@ class MemoryListResponse(BaseModel):
 # Session memory
 # ---------------------------------------------------------------------------
 
+
 @router.post("/session/set")
 async def session_set(req: MemorySetRequest) -> MemoryResponse:
     store = _get_store()
@@ -86,6 +88,7 @@ async def session_clear() -> dict[str, str]:
 # ---------------------------------------------------------------------------
 # Project memory
 # ---------------------------------------------------------------------------
+
 
 @router.post("/project/set")
 async def project_set(req: MemorySetRequest) -> MemoryResponse:

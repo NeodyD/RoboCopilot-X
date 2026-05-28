@@ -10,7 +10,7 @@ v0.2 feature: extends the basic URDF generator with:
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, ClassVar
 
 from .base import TEMPLATE_ROOT, GeneratorResult, RoboticsGenerator
 
@@ -22,7 +22,7 @@ class XacroGenerator(RoboticsGenerator):
     template_dir = TEMPLATE_ROOT / "xacro"
     prompt_file = "xacro.system.md"
 
-    DEFAULTS = {
+    DEFAULTS: ClassVar[dict[str, Any]] = {
         "robot_name": "my_robot",
     }
 
@@ -52,5 +52,7 @@ class XacroGenerator(RoboticsGenerator):
         if ctx["gazebo_plugins"]:
             result.notes.append(f"Includes {len(ctx['gazebo_plugins'])} Gazebo plugin(s)")
         if ctx["macros"]:
-            result.notes.append(f"Defines {len(ctx['macros'])} xacro macro(s): {', '.join(m['name'] for m in ctx['macros'])}")
+            result.notes.append(
+                f"Defines {len(ctx['macros'])} xacro macro(s): {', '.join(m['name'] for m in ctx['macros'])}"
+            )
         return result

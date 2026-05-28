@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import time
-
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -16,8 +14,12 @@ log = get_logger("api.sim")
 
 class SmokeTestRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    package_path: str = Field(..., min_length=1, description="Relative path under workspace to the ROS2 package")
-    backend: str = Field(default="none", description="Simulation backend: 'gazebo', 'isaac', or 'none'")
+    package_path: str = Field(
+        ..., min_length=1, description="Relative path under workspace to the ROS2 package"
+    )
+    backend: str = Field(
+        default="none", description="Simulation backend: 'gazebo', 'isaac', or 'none'"
+    )
     timeout_s: int = Field(default=60, ge=10, le=300, description="Timeout in seconds")
 
 
@@ -43,14 +45,17 @@ async def smoke_test(req: SmokeTestRequest) -> SmokeTestResponse:
     result: ValidationResult
     if req.backend == "isaac":
         result = await runner.validate_isaac_scene(
-            req.package_path, timeout_s=req.timeout_s,
+            req.package_path,
+            timeout_s=req.timeout_s,
         )
     else:
         result = await runner.validate_ros2_node(
-            req.package_path, backend=req.backend, timeout_s=req.timeout_s,
+            req.package_path,
+            backend=req.backend,
+            timeout_s=req.timeout_s,
         )
 
-    log.info("Smoke test: backend={} path={} status={}", result.backend, req.package_path, result.status)
+    log.info(f"Smoke test: backend={result.backend} path={req.package_path} status={result.status}")
 
     return SmokeTestResponse(
         ok=result.ok,

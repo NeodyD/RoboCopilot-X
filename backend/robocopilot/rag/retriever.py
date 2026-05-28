@@ -13,9 +13,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .indexer import Index, WorkspaceIndexer
-
 from ..logging import get_logger
+from .indexer import Index, WorkspaceIndexer
 
 log = get_logger("rag.retriever")
 
@@ -112,8 +111,10 @@ class WorkspaceRetriever:
 
         # Collect all files belonging to this package
         pkg_files = [
-            f for f in idx.files
-            if f["path"].startswith(package_name + "/") or f["path"].startswith(pkg_info.get("path", "") + "/")
+            f
+            for f in idx.files
+            if f["path"].startswith(package_name + "/")
+            or f["path"].startswith(pkg_info.get("path", "") + "/")
         ]
 
         # Aggregate topics across all files
@@ -139,13 +140,15 @@ class WorkspaceRetriever:
             packages=data.get("packages", {}),
             files=data.get("files", []),
         )
-        log.info("Loaded index from JSON: {} packages, {} files", len(self._index.packages), len(self._index.files))
+        log.info(
+            f"Loaded index from JSON: {len(self._index.packages)} packages, {len(self._index.files)} files"
+        )
 
     # ------------------------------------------------------------------
     # Scoring
     # ------------------------------------------------------------------
 
-    def _score_file(
+    def _score_file(  # noqa: PLR0912
         self,
         file_entry: dict[str, Any],
         words: list[str],
@@ -164,12 +167,18 @@ class WorkspaceRetriever:
             path_lower = path.lower()
             score = self._word_match_score(words, path_lower)
             if score > 0:
-                results.append(SearchResult(
-                    path=path, language=language,
-                    score=score * 1.0, match_type="path",
-                    matched_text=path, snippet=snippet,
-                    topics=topics, symbols=symbols,
-                ))
+                results.append(
+                    SearchResult(
+                        path=path,
+                        language=language,
+                        score=score * 1.0,
+                        match_type="path",
+                        matched_text=path,
+                        snippet=snippet,
+                        topics=topics,
+                        symbols=symbols,
+                    )
+                )
 
         # 2. Symbol match (high score)
         if search_types is None or "symbol" in search_types:
@@ -177,37 +186,57 @@ class WorkspaceRetriever:
                 sym_lower = sym.lower()
                 score = self._word_match_score(words, sym_lower)
                 if score > 0:
-                    results.append(SearchResult(
-                        path=path, language=language,
-                        score=score * 0.9, match_type="symbol",
-                        matched_text=sym, snippet=snippet,
-                        topics=topics, symbols=symbols,
-                    ))
+                    results.append(
+                        SearchResult(
+                            path=path,
+                            language=language,
+                            score=score * 0.9,
+                            match_type="symbol",
+                            matched_text=sym,
+                            snippet=snippet,
+                            topics=topics,
+                            symbols=symbols,
+                        )
+                    )
 
         # 3. Topic match (high score)
         if search_types is None or "topic" in search_types:
             for topic in topics:
-                topic_str = f"{topic.get('name', '')} {topic.get('type', '')} {topic.get('role', '')}"
+                topic_str = (
+                    f"{topic.get('name', '')} {topic.get('type', '')} {topic.get('role', '')}"
+                )
                 score = self._word_match_score(words, topic_str.lower())
                 if score > 0:
-                    results.append(SearchResult(
-                        path=path, language=language,
-                        score=score * 0.95, match_type="topic",
-                        matched_text=topic_str, snippet=snippet,
-                        topics=topics, symbols=symbols,
-                    ))
+                    results.append(
+                        SearchResult(
+                            path=path,
+                            language=language,
+                            score=score * 0.95,
+                            match_type="topic",
+                            matched_text=topic_str,
+                            snippet=snippet,
+                            topics=topics,
+                            symbols=symbols,
+                        )
+                    )
 
         # 4. Service match
         if search_types is None or "service" in search_types:
             for svc in file_entry.get("services", []):
                 score = self._word_match_score(words, svc.lower())
                 if score > 0:
-                    results.append(SearchResult(
-                        path=path, language=language,
-                        score=score * 0.9, match_type="service",
-                        matched_text=svc, snippet=snippet,
-                        topics=topics, symbols=symbols,
-                    ))
+                    results.append(
+                        SearchResult(
+                            path=path,
+                            language=language,
+                            score=score * 0.9,
+                            match_type="service",
+                            matched_text=svc,
+                            snippet=snippet,
+                            topics=topics,
+                            symbols=symbols,
+                        )
+                    )
 
         # 5. Message type match
         if search_types is None or "message_type" in search_types:
@@ -215,12 +244,18 @@ class WorkspaceRetriever:
                 mt_str = " ".join(mt) if isinstance(mt, (list, tuple)) else str(mt)
                 score = self._word_match_score(words, mt_str.lower())
                 if score > 0:
-                    results.append(SearchResult(
-                        path=path, language=language,
-                        score=score * 0.85, match_type="message_type",
-                        matched_text=mt_str, snippet=snippet,
-                        topics=topics, symbols=symbols,
-                    ))
+                    results.append(
+                        SearchResult(
+                            path=path,
+                            language=language,
+                            score=score * 0.85,
+                            match_type="message_type",
+                            matched_text=mt_str,
+                            snippet=snippet,
+                            topics=topics,
+                            symbols=symbols,
+                        )
+                    )
 
         # 6. Snippet match (lower score, broader context)
         if search_types is None or "snippet" in search_types:
@@ -233,12 +268,18 @@ class WorkspaceRetriever:
                     line_score = self._word_match_score(words, line.lower())
                     if line_score > self._word_match_score(words, best_line.lower()):
                         best_line = line
-                results.append(SearchResult(
-                    path=path, language=language,
-                    score=score, match_type="snippet",
-                    matched_text=best_line.strip(), snippet=snippet,
-                    topics=topics, symbols=symbols,
-                ))
+                results.append(
+                    SearchResult(
+                        path=path,
+                        language=language,
+                        score=score,
+                        match_type="snippet",
+                        matched_text=best_line.strip(),
+                        snippet=snippet,
+                        topics=topics,
+                        symbols=symbols,
+                    )
+                )
 
         return results
 

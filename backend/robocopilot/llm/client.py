@@ -99,7 +99,7 @@ class LLMClient:
         """Yield text deltas from the LLM's SSE stream."""
         payload = self._build_payload(messages, model, temperature, max_tokens, stream=True)
         async with self._client.stream("POST", "/chat/completions", json=payload) as resp:
-            if resp.status_code >= 400:
+            if resp.status_code >= 400:  # noqa: PLR2004
                 body = await resp.aread()
                 raise LLMError(f"LLM HTTP {resp.status_code}: {body.decode(errors='ignore')}")
             async for line in resp.aiter_lines():
@@ -114,7 +114,7 @@ class LLMClient:
                     obj = json.loads(chunk)
                     delta = obj["choices"][0]["delta"].get("content")
                 except (json.JSONDecodeError, KeyError, IndexError):
-                    log.debug("Skipping unparseable SSE chunk: {!r}", chunk)
+                    log.debug(f"Skipping unparseable SSE chunk: {chunk!r}")
                     continue
                 if delta:
                     yield delta
@@ -157,9 +157,9 @@ class LLMClient:
     )
     async def _post_json(self, path: str, payload: dict[str, Any]) -> dict[str, Any]:
         resp = await self._client.post(path, json=payload)
-        if resp.status_code >= 500 or resp.status_code == 429:
+        if resp.status_code >= 500 or resp.status_code == 429:  # noqa: PLR2004
             resp.raise_for_status()
-        if resp.status_code >= 400:
+        if resp.status_code >= 400:  # noqa: PLR2004
             raise LLMError(f"LLM HTTP {resp.status_code}: {resp.text}")
         return resp.json()  # type: ignore[no-any-return]
 

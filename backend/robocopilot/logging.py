@@ -19,7 +19,7 @@ from .config import get_settings
 class _InterceptHandler(logging.Handler):
     """Forward stdlib log records to loguru."""
 
-    def emit(self, record: logging.LogRecord) -> None:  # noqa: D401
+    def emit(self, record: logging.LogRecord) -> None:
         try:
             level: str | int = logger.level(record.levelname).name
         except ValueError:

@@ -1,11 +1,11 @@
 "use client";
 
-import { Bot, Cpu, FileCode2, Network, Workflow } from "lucide-react";
+import { Bot, Cpu, FileCode2, Layers, Network, Workflow } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export type GeneratorChoice = {
-  id: "ros2_node" | "moveit2" | "nav2_bt" | "urdf" | "isaac_scene" | "chat";
+  id: "ros2_node" | "moveit2" | "nav2_bt" | "urdf" | "xacro" | "isaac_scene" | "chat";
   label: string;
   icon: React.ComponentType<{ className?: string }>;
   hint: string;
@@ -17,6 +17,7 @@ export const CHOICES: GeneratorChoice[] = [
   { id: "moveit2",     label: "MoveIt2 Task",    icon: Workflow,   hint: "Pick & place / Cartesian." },
   { id: "nav2_bt",     label: "Nav2 BT",         icon: Network,    hint: "Behavior trees." },
   { id: "urdf",        label: "URDF",            icon: Cpu,        hint: "URDF/Xacro scaffold." },
+  { id: "xacro",       label: "Xacro",           icon: Layers,     hint: "Xacro macros & plugins." },
   { id: "isaac_scene", label: "Isaac Sim",       icon: Bot,        hint: "USD scene script." },
 ];
 
@@ -60,7 +61,7 @@ export function Sidebar({
         ))}
       </nav>
       <div className="p-3 border-t border-border text-xs text-fg-muted">
-        <div>v0.1.0</div>
+        <div>v0.2.0</div>
         <Link href="https://github.com/robocopilot/robocopilot-x" className="hover:text-fg">GitHub →</Link>
       </div>
     </aside>

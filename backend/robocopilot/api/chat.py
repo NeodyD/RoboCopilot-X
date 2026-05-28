@@ -52,7 +52,7 @@ async def chat(req: ChatRequest) -> EventSourceResponse:
                 yield {"event": "message", "data": json.dumps({"type": "delta", "content": delta})}
             yield {"event": "message", "data": json.dumps({"type": "done"})}
         except LLMError as exc:
-            log.error("LLM error during chat: {}", exc)
+            log.error(f"LLM error during chat: {exc}")
             yield {"event": "message", "data": json.dumps({"type": "error", "message": str(exc)})}
 
     return EventSourceResponse(_stream(), media_type="text/event-stream")

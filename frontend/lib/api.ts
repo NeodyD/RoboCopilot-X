@@ -22,7 +22,8 @@ export type GeneratorKind =
   | "moveit2"
   | "nav2_bt"
   | "urdf"
-  | "isaac_scene";
+  | "isaac_scene"
+  | "xacro";
 
 export async function callGenerator(
   kind: GeneratorKind,

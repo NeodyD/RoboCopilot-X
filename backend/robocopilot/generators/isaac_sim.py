@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, ClassVar
 
 from .base import ISAAC_TEMPLATE_ROOT, GeneratorResult, RoboticsGenerator
 
@@ -12,7 +12,7 @@ class IsaacSceneGenerator(RoboticsGenerator):
     template_dir = ISAAC_TEMPLATE_ROOT / "scene"
     prompt_file = "isaac_scene.system.md"
 
-    DEFAULTS = {
+    DEFAULTS: ClassVar[dict[str, Any]] = {
         "physics_dt": 1.0 / 60.0,
         "rendering_dt": 1.0 / 30.0,
         "headless": False,

@@ -82,7 +82,9 @@ class SimValidationRunner:
         pkg_dir = self._workspace_dir / package_path
         if not pkg_dir.exists():
             return ValidationResult(
-                ok=False, backend=backend, status="error",
+                ok=False,
+                backend=backend,
+                status="error",
                 details={"error": f"Package directory not found: {package_path}"},
             )
 
@@ -108,14 +110,18 @@ class SimValidationRunner:
         scene_dir = self._workspace_dir / scene_path
         if not scene_dir.exists():
             return ValidationResult(
-                ok=False, backend="isaac", status="error",
+                ok=False,
+                backend="isaac",
+                status="error",
                 details={"error": f"Scene directory not found: {scene_path}"},
             )
 
         isaac_path = os.environ.get("ISAAC_SIM_PATH", "")
         if not isaac_path or not Path(isaac_path).exists():
             return ValidationResult(
-                ok=False, backend="isaac", status="skipped",
+                ok=False,
+                backend="isaac",
+                status="skipped",
                 details={"reason": "ISAAC_SIM_PATH not set or does not exist"},
             )
 
@@ -126,13 +132,17 @@ class SimValidationRunner:
     # ------------------------------------------------------------------
 
     async def _run_gazebo_smoke_test(
-        self, pkg_dir: Path, timeout_s: int | None,
+        self,
+        pkg_dir: Path,
+        timeout_s: int | None,
     ) -> ValidationResult:
         """Run a Gazebo Fortress smoke test for a ROS2 package."""
         gazebo_bin = shutil.which("gz")
         if not gazebo_bin:
             return ValidationResult(
-                ok=False, backend="gazebo", status="skipped",
+                ok=False,
+                backend="gazebo",
+                status="skipped",
                 details={"reason": "Gazebo (gz) not found on PATH"},
             )
 
@@ -146,7 +156,9 @@ class SimValidationRunner:
         )
         if not build_result["ok"]:
             return ValidationResult(
-                ok=False, backend="gazebo", status="failed",
+                ok=False,
+                backend="gazebo",
+                status="failed",
                 stdout=build_result["stdout"],
                 stderr=build_result["stderr"],
                 duration_s=build_result["duration_s"],
@@ -175,7 +187,10 @@ class SimValidationRunner:
     # ------------------------------------------------------------------
 
     async def _run_isaac_smoke_test(
-        self, scene_dir: Path, max_frames: int, timeout_s: int | None,
+        self,
+        scene_dir: Path,
+        max_frames: int,
+        timeout_s: int | None,
     ) -> ValidationResult:
         """Run an Isaac Sim headless smoke test."""
         isaac_path = os.environ.get("ISAAC_SIM_PATH", "")
@@ -187,7 +202,9 @@ class SimValidationRunner:
             py_files = list(scene_dir.glob("*.py"))
             if not py_files:
                 return ValidationResult(
-                    ok=False, backend="isaac", status="error",
+                    ok=False,
+                    backend="isaac",
+                    status="error",
                     details={"error": "No .py file found in scene directory"},
                 )
             scene_py = py_files[0]
@@ -232,13 +249,17 @@ class SimValidationRunner:
 
         if errors:
             return ValidationResult(
-                ok=False, backend="none", status="failed",
+                ok=False,
+                backend="none",
+                status="failed",
                 stderr="\n".join(errors),
                 details={"syntax_errors": errors},
             )
 
         return ValidationResult(
-            ok=True, backend="none", status="passed",
+            ok=True,
+            backend="none",
+            status="passed",
             details={"checked_files": len(py_files)},
         )
 
@@ -264,7 +285,8 @@ class SimValidationRunner:
                 env=env,
             )
             stdout, stderr = await asyncio.wait_for(
-                proc.communicate(), timeout=timeout_s,
+                proc.communicate(),
+                timeout=timeout_s,
             )
             duration_s = time.perf_counter() - t0
             return {

@@ -62,7 +62,9 @@ class RoboticsGenerator(ABC):
         self._llm = llm or get_llm_client()
         self._env = Environment(
             loader=FileSystemLoader(str(self.template_dir)),
-            autoescape=select_autoescape(disabled_extensions=("py", "xml", "txt", "md", "yaml", "yml")),
+            autoescape=select_autoescape(
+                disabled_extensions=("py", "xml", "txt", "md", "yaml", "yml")
+            ),
             undefined=StrictUndefined,
             keep_trailing_newline=True,
             trim_blocks=True,
@@ -77,7 +79,9 @@ class RoboticsGenerator(ABC):
         """Top-level pipeline: prompt → spec → artifacts."""
         spec = await self.extract_spec(prompt, options or {})
         result = self.render(spec)
-        result.summary = result.summary or f"Generated {len(result.artifacts)} files for {self.name}"
+        result.summary = (
+            result.summary or f"Generated {len(result.artifacts)} files for {self.name}"
+        )
         return result
 
     async def extract_spec(self, prompt: str, options: dict[str, Any]) -> dict[str, Any]:
@@ -112,7 +116,7 @@ class RoboticsGenerator(ABC):
     def _load_system_prompt(self) -> str:
         path = PROMPT_ROOT / self.prompt_file
         if not path.exists():
-            log.warning("Prompt file not found: {}", path)
+            log.warning(f"Prompt file not found: {path}")
             return f"You produce a JSON spec for {self.name}."
         return path.read_text(encoding="utf-8")
 

@@ -30,7 +30,7 @@ _retriever: WorkspaceRetriever | None = None
 
 
 def _get_retriever() -> WorkspaceRetriever:
-    global _retriever
+    global _retriever  # noqa: PLW0603
     if _retriever is None:
         settings = get_settings()
         _retriever = WorkspaceRetriever(settings.robocopilot_workspace_dir)
@@ -86,7 +86,7 @@ async def write_files(req: WriteRequest) -> dict[str, int]:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(f.content, encoding="utf-8")
         written += 1
-    log.info("Workspace wrote {} files (subdir={})", written, req.subdir)
+    log.info(f"Workspace wrote {written} files (subdir={req.subdir})")
     return {"written": written}
 
 

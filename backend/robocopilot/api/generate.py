@@ -10,8 +10,8 @@ from ..generators import (
     IsaacSceneGenerator,
     MoveIt2Generator,
     Nav2BTGenerator,
-    ROS2NodeGenerator,
     RoboticsGenerator,
+    ROS2NodeGenerator,
     URDFGenerator,
     XacroGenerator,
 )
@@ -37,12 +37,12 @@ async def _run(kind: str, req: GenerateRequest) -> GenerateResponse:
     if cls is None:
         raise HTTPException(status_code=404, detail=f"Unknown generator: {kind}")
     gen = cls()
-    log.info("Generator '{}' invoked. prompt={!r}", kind, req.prompt[:120])
+    log.info(f"Generator '{kind}' invoked. prompt={req.prompt[:120]!r}")
     t0 = time.perf_counter()
     try:
         result = await gen.run(req.prompt, dict(req.options))
     except Exception as exc:  # pragma: no cover — surfaced via HTTP
-        log.exception("Generator '{}' failed: {}", kind, exc)
+        log.exception(f"Generator '{kind}' failed: {exc}")
         raise HTTPException(status_code=422, detail=f"Generator failed: {exc}") from exc
     elapsed_ms = (time.perf_counter() - t0) * 1000
 

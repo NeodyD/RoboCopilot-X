@@ -11,8 +11,8 @@ for the route registry.
 from __future__ import annotations
 
 import time
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from typing import AsyncIterator
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -32,10 +32,7 @@ async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
     configure_logging()
     settings = get_settings()
     log.info(
-        "RoboCopilot-X v{} starting | provider={} model={}",
-        __version__,
-        settings.llm_provider,
-        settings.llm_model,
+        f"RoboCopilot-X v{__version__} starting | provider={settings.llm_provider} model={settings.llm_model}",
     )
     yield
     log.info("RoboCopilot-X shutting down")
@@ -76,7 +73,7 @@ def create_app() -> FastAPI:
 
     @app.exception_handler(Exception)
     async def _global_exception_handler(_req: Request, exc: Exception) -> JSONResponse:
-        log.exception("Unhandled exception: {}", exc)
+        log.exception(f"Unhandled exception: {exc}")
         return JSONResponse(status_code=500, content={"detail": "Internal server error"})
 
     app.include_router(api_router, prefix="/api/v1")

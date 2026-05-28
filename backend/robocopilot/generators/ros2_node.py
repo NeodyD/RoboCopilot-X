@@ -16,8 +16,7 @@ The LLM only fills in a structured spec; all syntax is template-driven.
 
 from __future__ import annotations
 
-from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 
 from .base import TEMPLATE_ROOT, GeneratorResult, RoboticsGenerator
 
@@ -29,7 +28,7 @@ class ROS2NodeGenerator(RoboticsGenerator):
     template_dir = TEMPLATE_ROOT / "ros2_node"
     prompt_file = "ros2_node.system.md"
 
-    DEFAULTS = {
+    DEFAULTS: ClassVar[dict[str, Any]] = {
         "license": "Apache-2.0",
         "maintainer_name": "RoboCopilot-X",
         "maintainer_email": "maintainers@robocopilot.dev",
@@ -89,7 +88,5 @@ class ROS2NodeGenerator(RoboticsGenerator):
             language="markdown",
         )
         result.summary = f"ROS2 package `{pkg}` with node `{node}` ready to `colcon build`."
-        result.notes.append(
-            "Build with: `cd <ws> && colcon build --packages-select " + pkg + "`"
-        )
+        result.notes.append("Build with: `cd <ws> && colcon build --packages-select " + pkg + "`")
         return result

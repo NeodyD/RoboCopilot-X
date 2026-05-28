@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "robocopilot"
 version = "0.2.0"
 description = "RoboCopilot-X backend — LLM-powered robotics development copilot for ROS2 and embodied AI."
-readme = "../README.md"
+readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
 authors = [{ name = "RoboCopilot-X Contributors", email = "maintainers@robocopilot.dev" }]
@@ -63,6 +63,8 @@ include = ["robocopilot*"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+
+[tool.ruff.lint]
 extend-select = ["I", "B", "UP", "SIM", "PL", "RUF"]
 
 [tool.black]

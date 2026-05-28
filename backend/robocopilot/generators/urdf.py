@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, ClassVar
 
 from .base import TEMPLATE_ROOT, GeneratorResult, RoboticsGenerator
 
@@ -12,7 +12,7 @@ class URDFGenerator(RoboticsGenerator):
     template_dir = TEMPLATE_ROOT / "urdf"
     prompt_file = "urdf.system.md"
 
-    DEFAULTS = {
+    DEFAULTS: ClassVar[dict[str, Any]] = {
         "robot_name": "my_robot",
         "use_xacro": True,
     }

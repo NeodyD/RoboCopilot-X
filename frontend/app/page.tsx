@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, Bot, Cpu, FileCode2, Network, Workflow, Zap } from "lucide-react";
+import { ArrowRight, Bot, Cpu, FileCode2, Layers, Network, Workflow, Zap } from "lucide-react";
 
 const features = [
   { icon: FileCode2, title: "ROS2 Node Generator", body: "ament_python packages, launch files, QoS-aware code." },
   { icon: Workflow,  title: "MoveIt2 Tasks",       body: "Pick-and-place, Cartesian, joint goals — ready to plan." },
   { icon: Network,   title: "Nav2 Behavior Trees", body: "Patrol, dock, explore, recovery BTs with one prompt." },
-  { icon: Cpu,       title: "URDF/Xacro",          body: "From description to inertia-correct robot models." },
+  { icon: Cpu,       title: "URDF",                body: "From description to inertia-correct robot models." },
+  { icon: Layers,    title: "Xacro",                body: "Macros, properties, transmissions, and Gazebo plugins." },
   { icon: Bot,       title: "Isaac Sim Scaffolds", body: "USD-aware scene scripts with sensors & articulations." },
   { icon: Zap,       title: "Streaming Workspace", body: "Cursor-style multi-panel UI with Monaco & live SSE." },
 ];
@@ -21,7 +22,7 @@ export default function LandingPage() {
               <Bot className="h-4 w-4 text-accent" />
             </div>
             <span className="font-semibold tracking-tight">RoboCopilot-X</span>
-            <span className="text-xs text-fg-muted ml-2 border border-border rounded px-1.5 py-0.5">v0.1.0</span>
+            <span className="text-xs text-fg-muted ml-2 border border-border rounded px-1.5 py-0.5">v0.2.0</span>
           </div>
           <nav className="flex items-center gap-6 text-sm text-fg-muted">
             <Link href="/dashboard" className="hover:text-fg">Dashboard</Link>

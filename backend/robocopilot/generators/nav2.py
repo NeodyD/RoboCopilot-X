@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, ClassVar
 
 from .base import TEMPLATE_ROOT, GeneratorResult, RoboticsGenerator
 
@@ -12,7 +12,7 @@ class Nav2BTGenerator(RoboticsGenerator):
     template_dir = TEMPLATE_ROOT / "nav2_bt"
     prompt_file = "nav2_bt.system.md"
 
-    DEFAULTS = {
+    DEFAULTS: ClassVar[dict[str, Any]] = {
         "bt_type": "patrol",
         "recovery": True,
         "loop_count": 0,  # 0 = infinite
@@ -38,5 +38,7 @@ class Nav2BTGenerator(RoboticsGenerator):
             self._render_template("launch.py.j2", ctx),
             language="python",
         )
-        result.summary = f"Nav2 `{ctx['bt_type']}` behavior tree with {len(ctx['waypoints'])} waypoints."
+        result.summary = (
+            f"Nav2 `{ctx['bt_type']}` behavior tree with {len(ctx['waypoints'])} waypoints."
+        )
         return result

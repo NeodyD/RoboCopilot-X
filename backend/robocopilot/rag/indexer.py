@@ -33,6 +33,7 @@ log = get_logger("rag.indexer")
 # Data structures
 # ---------------------------------------------------------------------------
 
+
 @dataclass(slots=True)
 class FileEntry:
     """A single indexed file."""
@@ -78,7 +79,16 @@ class Index:
 
 # File extensions we index
 _INDEXABLE_EXTENSIONS = {
-    ".py", ".xml", ".yaml", ".yml", ".xacro", ".urdf", ".launch", ".md", ".txt", ".cfg",
+    ".py",
+    ".xml",
+    ".yaml",
+    ".yml",
+    ".xacro",
+    ".urdf",
+    ".launch",
+    ".md",
+    ".txt",
+    ".cfg",
 }
 
 # Max snippet lines per file
@@ -99,7 +109,7 @@ class WorkspaceIndexer:
     def build_index(self) -> Index:
         """Walk the workspace and build a complete index."""
         if not self._root.exists():
-            log.warning("Workspace directory does not exist: {}", self._root)
+            log.warning(f"Workspace directory does not exist: {self._root}")
             return Index(root=str(self._root), indexed_at=self._now())
 
         packages = self._discover_packages()
@@ -112,9 +122,7 @@ class WorkspaceIndexer:
             files=[self._file_to_dict(f) for f in files],
         )
         log.info(
-            "Indexed workspace: {} packages, {} files",
-            len(idx.packages),
-            len(idx.files),
+            f"Indexed workspace: {len(idx.packages)} packages, {len(idx.files)} files",
         )
         return idx
 
@@ -158,7 +166,11 @@ class WorkspaceIndexer:
         all_deps = sorted(set(deps + exec_deps))
 
         pkg_dir = path.parent
-        rel_path = str(pkg_dir.relative_to(self._root)) if pkg_dir.is_relative_to(self._root) else str(pkg_dir)
+        rel_path = (
+            str(pkg_dir.relative_to(self._root))
+            if pkg_dir.is_relative_to(self._root)
+            else str(pkg_dir)
+        )
 
         # Discover executables from setup.py or launch files
         executables: list[str] = []
@@ -206,7 +218,9 @@ class WorkspaceIndexer:
                 continue
             # Skip hidden dirs and common build artifacts
             parts = path.relative_to(self._root).parts
-            if any(p.startswith(".") or p in ("__pycache__", "build", "install", "log") for p in parts):
+            if any(
+                p.startswith(".") or p in ("__pycache__", "build", "install", "log") for p in parts
+            ):
                 continue
 
             entry = self._index_file(path)
@@ -284,7 +298,9 @@ class WorkspaceIndexer:
         name = re.search(r"<name>\s*(\S+)\s*</name>", content)
         if name:
             entry.symbols.append(name.group(1))
-        entry.dependencies = re.findall(r"<(?:exec_)?depend>\s*(\S+)\s*</(?:exec_)?depend>", content)
+        entry.dependencies = re.findall(
+            r"<(?:exec_)?depend>\s*(\S+)\s*</(?:exec_)?depend>", content
+        )
 
     @staticmethod
     def _extract_urdf_metadata(content: str, entry: FileEntry) -> None:
@@ -314,9 +330,16 @@ class WorkspaceIndexer:
     @staticmethod
     def _ext_to_language(ext: str) -> str:
         mapping = {
-            ".py": "python", ".xml": "xml", ".yaml": "yaml", ".yml": "yaml",
-            ".xacro": "xml", ".urdf": "xml", ".launch": "xml",
-            ".md": "markdown", ".txt": "plaintext", ".cfg": "ini",
+            ".py": "python",
+            ".xml": "xml",
+            ".yaml": "yaml",
+            ".yml": "yaml",
+            ".xacro": "xml",
+            ".urdf": "xml",
+            ".launch": "xml",
+            ".md": "markdown",
+            ".txt": "plaintext",
+            ".cfg": "ini",
         }
         return mapping.get(ext, "plaintext")
 

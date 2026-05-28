@@ -9,7 +9,11 @@ def test_render_minimal_xacro() -> None:
         "robot_name": "test_bot",
         "filename": "test_bot",
         "links": [
-            {"name": "base_link", "geometry": {"type": "box", "size": [0.5, 0.5, 0.3]}, "mass": 5.0},
+            {
+                "name": "base_link",
+                "geometry": {"type": "box", "size": [0.5, 0.5, 0.3]},
+                "mass": 5.0,
+            },
         ],
         "joints": [],
         "includes": [],
@@ -23,7 +27,14 @@ def test_render_minimal_xacro() -> None:
                 "params": ["prefix"],
                 "body": {
                     "links": [
-                        {"name": "${prefix}_wheel", "geometry": {"type": "cylinder", "radius_var": "wheel_radius", "length_var": "wheel_length"}},
+                        {
+                            "name": "${prefix}_wheel",
+                            "geometry": {
+                                "type": "cylinder",
+                                "radius_var": "wheel_radius",
+                                "length_var": "wheel_length",
+                            },
+                        },
                     ],
                     "joints": [],
                 },
@@ -47,8 +58,16 @@ def test_render_xacro_with_transmissions() -> None:
     spec = {
         "robot_name": "arm_bot",
         "links": [
-            {"name": "base_link", "geometry": {"type": "cylinder", "radius": 0.1, "length": 0.3}, "mass": 2.0},
-            {"name": "upper_arm", "geometry": {"type": "box", "size": [0.1, 0.1, 0.4]}, "mass": 1.0},
+            {
+                "name": "base_link",
+                "geometry": {"type": "cylinder", "radius": 0.1, "length": 0.3},
+                "mass": 2.0,
+            },
+            {
+                "name": "upper_arm",
+                "geometry": {"type": "box", "size": [0.1, 0.1, 0.4]},
+                "mass": 1.0,
+            },
         ],
         "joints": [
             {

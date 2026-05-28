@@ -20,6 +20,7 @@ const PLACEHOLDERS: Record<string, string> = {
   moveit2:     "Describe the MoveIt2 task: e.g. 'Panda pick-and-place at (0.4, 0, 0.2).'",
   nav2_bt:     "Describe the Nav2 BT: e.g. 'Patrol 4 rooms with recovery.'",
   urdf:        "Describe the robot: e.g. '2-link planar arm, both revolute around Z.'",
+  xacro:       "Describe the Xacro file: e.g. '6-DOF arm with macros, transmissions, and Gazebo ros2_control plugin.'",
   isaac_scene: "Describe the Isaac scene: e.g. 'Dual Franka arms with a cube between them.'",
 };
 
@@ -160,4 +161,5 @@ export type GeneratorChoiceId =
   | "moveit2"
   | "nav2_bt"
   | "urdf"
+  | "xacro"
   | "isaac_scene";
